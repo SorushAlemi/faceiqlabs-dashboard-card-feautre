@@ -378,9 +378,13 @@ export default function Home() {
                       className="h-7 w-7 rounded-full overflow-hidden border-2 border-zinc-200 hover:border-zinc-400 transition-colors cursor-pointer flex-shrink-0 flex items-center justify-center"
                       style={{ background: avatarOptions[selectedAvatar] }}
                     >
-                      <svg className="h-4 w-4" fill="rgba(255,255,255,0.75)" viewBox="0 0 24 24">
-                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                      </svg>
+                      {selectedAvatar === 0 ? (
+                        <img src="/images/hGF2wlpk_400x400.jpg" alt="" className="w-full h-full object-cover" />
+                      ) : (
+                        <svg className="h-4 w-4" fill="rgba(255,255,255,0.75)" viewBox="0 0 24 24">
+                          <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                      )}
                     </button>
                     {avatarDropdownOpen && (
                       <>
@@ -390,7 +394,7 @@ export default function Home() {
                             <button
                               key={i}
                               onClick={() => handleAvatarSelect(i)}
-                              className="h-7 w-7 rounded-full cursor-pointer flex items-center justify-center transition-all duration-150"
+                              className="h-7 w-7 rounded-full cursor-pointer flex items-center justify-center transition-all duration-150 overflow-hidden"
                               style={{
                                 background: color,
                                 outline: selectedAvatar === i ? '2px solid #3f3f46' : '2px solid transparent',
@@ -398,9 +402,13 @@ export default function Home() {
                                 transform: selectedAvatar === i ? 'scale(1.15)' : 'scale(1)',
                               }}
                             >
-                              <svg className="h-4 w-4" fill="rgba(255,255,255,0.75)" viewBox="0 0 24 24">
-                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                              </svg>
+                              {i === 0 ? (
+                                <img src="/images/hGF2wlpk_400x400.jpg" alt="" className="w-full h-full object-cover" />
+                              ) : (
+                                <svg className="h-4 w-4" fill="rgba(255,255,255,0.75)" viewBox="0 0 24 24">
+                                  <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                </svg>
+                              )}
                             </button>
                           ))}
                         </div>
@@ -537,9 +545,13 @@ export default function Home() {
                       className="h-7 w-7 rounded-full overflow-hidden border-2 border-zinc-200 hover:border-zinc-400 transition-colors cursor-pointer flex-shrink-0 flex items-center justify-center"
                       style={{ background: avatarOptions[selectedAvatar] }}
                     >
-                      <svg className="h-4 w-4" fill="rgba(255,255,255,0.75)" viewBox="0 0 24 24">
-                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                      </svg>
+                      {selectedAvatar === 0 ? (
+                        <img src="/images/hGF2wlpk_400x400.jpg" alt="" className="w-full h-full object-cover" />
+                      ) : (
+                        <svg className="h-4 w-4" fill="rgba(255,255,255,0.75)" viewBox="0 0 24 24">
+                          <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                      )}
                     </button>
                     {avatarDropdownOpen && (
                       <>
@@ -549,7 +561,7 @@ export default function Home() {
                             <button
                               key={i}
                               onClick={() => handleAvatarSelect(i)}
-                              className="h-7 w-7 rounded-full cursor-pointer flex items-center justify-center transition-all duration-150"
+                              className="h-7 w-7 rounded-full cursor-pointer flex items-center justify-center transition-all duration-150 overflow-hidden"
                               style={{
                                 background: color,
                                 outline: selectedAvatar === i ? '2px solid #3f3f46' : '2px solid transparent',
@@ -557,9 +569,13 @@ export default function Home() {
                                 transform: selectedAvatar === i ? 'scale(1.15)' : 'scale(1)',
                               }}
                             >
-                              <svg className="h-4 w-4" fill="rgba(255,255,255,0.75)" viewBox="0 0 24 24">
-                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                              </svg>
+                              {i === 0 ? (
+                                <img src="/images/hGF2wlpk_400x400.jpg" alt="" className="w-full h-full object-cover" />
+                              ) : (
+                                <svg className="h-4 w-4" fill="rgba(255,255,255,0.75)" viewBox="0 0 24 24">
+                                  <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                </svg>
+                              )}
                             </button>
                           ))}
                         </div>
