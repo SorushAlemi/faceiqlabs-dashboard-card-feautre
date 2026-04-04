@@ -1541,7 +1541,60 @@ export default function Home() {
   </div>
   )}
 
+  {/* Right arrow */}
+  <button
+    onClick={() => navigateComparison('right')}
+    className="flex items-center justify-center h-10 w-10 rounded-full bg-white border border-zinc-200 shadow-sm hover:border-zinc-400 hover:bg-zinc-50 cursor-pointer flex-shrink-0"
+    style={{
+      opacity: comparisonCustomizing ? 1 : 0,
+      pointerEvents: comparisonCustomizing ? 'auto' : 'none',
+      transition: 'opacity 0.3s ease',
+      position: 'relative',
+      zIndex: 10,
+    }}
+  >
+    <svg className="h-4 w-4 text-zinc-600" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+    </svg>
+  </button>
       </div>{/* end flex items-center gap-4 mt-10 */}
+
+{/* Comparison dots */}
+<div
+  className="flex items-center gap-2"
+  style={{ opacity: comparisonCustomizing ? 1 : 0, transition: 'opacity 0.3s ease' }}
+>
+  <div className="h-2 rounded-full bg-zinc-500 transition-all duration-300" style={{ width: comparisonCardIndex === 0 ? '20px' : '8px', opacity: comparisonCardIndex === 0 ? 1 : 0.35 }} />
+  <div className="h-2 rounded-full bg-zinc-500 transition-all duration-300" style={{ width: comparisonCardIndex === 1 ? '20px' : '8px', opacity: comparisonCardIndex === 1 ? 1 : 0.35 }} />
+  <div className="h-2 rounded-full bg-zinc-500 transition-all duration-300" style={{ width: comparisonCardIndex === 2 ? '20px' : '8px', opacity: comparisonCardIndex === 2 ? 1 : 0.35 }} />
+</div>
+
+{/* Comparison Customize button */}
+<button
+  onClick={() => setComparisonCustomizing((v) => !v)}
+  onMouseEnter={() => setComparisonCustomizeHovered(true)}
+  onMouseLeave={() => setComparisonCustomizeHovered(false)}
+  className="cursor-pointer"
+  style={{
+    width: '200px',
+    background: comparisonCustomizing
+      ? (comparisonCustomizeHovered ? '#2a2a2a' : '#111111')
+      : (comparisonCustomizeHovered ? '#f0f0f0' : '#fafafa'),
+    border: comparisonCustomizing
+      ? '1px solid #111111'
+      : (comparisonCustomizeHovered ? '1px solid #b8b8b8' : '1px solid #d4d4d4'),
+    borderRadius: '9999px',
+    padding: '14px 48px',
+    fontSize: '1.375rem',
+    fontWeight: 400,
+    color: comparisonCustomizing ? '#ffffff' : '#2d3748',
+    letterSpacing: '-0.01em',
+    boxShadow: '0 6px 20px rgba(0,0,0,0.07), 0 2px 6px rgba(0,0,0,0.05)',
+    transition: 'background 0.2s ease, border-color 0.2s ease',
+  }}
+>
+  {comparisonCustomizing ? 'Done' : 'Customize'}
+</button>
 
       </div>{/* end marginTop: 80vh wrapper */}
       <div style={{ height: '60vh' }} />
