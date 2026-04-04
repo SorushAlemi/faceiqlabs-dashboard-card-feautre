@@ -131,6 +131,14 @@ export default function Home() {
   const [journalDir, setJournalDir] = useState<'left' | 'right'>('left');
   const [journalCustomizing, setJournalCustomizing] = useState(false);
   const [journalCustomizeHovered, setJournalCustomizeHovered] = useState(false);
+  const [comparisonCardIndex, setComparisonCardIndex] = useState(0);
+  const [comparisonPhase, setComparisonPhase] = useState<'idle' | 'exit' | 'enter'>('idle');
+  const [comparisonDir, setComparisonDir] = useState<'left' | 'right'>('left');
+  const [comparisonCustomizing, setComparisonCustomizing] = useState(false);
+  const [comparisonCustomizeHovered, setComparisonCustomizeHovered] = useState(false);
+  const [compareBeforeWeek, setCompareBeforeWeek] = useState<number>(-1);
+  const [compareAfterWeek, setCompareAfterWeek] = useState(0);
+  const [blendOpacity, setBlendOpacity] = useState(0.5);
 
   // Card 2 (red text rect): single shared list, never changes per avatar
   const [sharedGoals, setSharedGoals] = useState<GoalItem[]>([]);
@@ -259,12 +267,55 @@ export default function Home() {
     }, 260);
   }
 
+  function navigateComparison(direction: 'left' | 'right') {
+    if (comparisonPhase !== 'idle') return;
+    const next = direction === 'right'
+      ? (comparisonCardIndex + 1) % 3
+      : (comparisonCardIndex - 1 + 3) % 3;
+    setComparisonDir(direction);
+    setComparisonPhase('exit');
+    setTimeout(() => {
+      setComparisonCardIndex(next);
+      setComparisonPhase('enter');
+      setTimeout(() => setComparisonPhase('idle'), 320);
+    }, 260);
+  }
+
   const journalSlideClass =
     journalPhase === 'exit'
       ? journalDir === 'right' ? 'slide-out-left' : 'slide-out-right'
       : journalPhase === 'enter'
       ? journalDir === 'right' ? 'slide-in-from-right' : 'slide-in-from-left'
       : '';
+
+  const comparisonSlideClass =
+    comparisonPhase === 'exit'
+      ? comparisonDir === 'right' ? 'slide-out-left' : 'slide-out-right'
+      : comparisonPhase === 'enter'
+      ? comparisonDir === 'right' ? 'slide-in-from-right' : 'slide-in-from-left'
+      : '';
+
+  const weekLabels = ['Latest', ...Array.from({ length: 10 }, (_, i) => `Week ${10 - i}`)];
+
+  const mockStatsForWeek = (weekIdx: number) => {
+    const base = { Skin: 62, Eyes: 55, Health: 58, Overall: 59 };
+    const perWeek = { Skin: 1.2, Eyes: 0.5, Health: 0.8, Overall: 0.9 };
+    const weeksFromEnd = 10 - weekIdx;
+    return {
+      Skin: Math.round(base.Skin + perWeek.Skin * weeksFromEnd),
+      Eyes: Math.round(base.Eyes + perWeek.Eyes * weeksFromEnd),
+      Health: Math.round(base.Health + perWeek.Health * weeksFromEnd),
+      Overall: Math.round(base.Overall + perWeek.Overall * weeksFromEnd),
+    };
+  };
+
+  const availableWeeks = weekImages
+    .map((img, i) => ({ img, i }))
+    .filter(w => w.img !== null);
+
+  const effectiveBeforeWeek = compareBeforeWeek === -1
+    ? (availableWeeks.length > 1 ? availableWeeks[availableWeeks.length - 1].i : 0)
+    : compareBeforeWeek;
 
   const cardBaseClass = (extra?: string) =>
     `w-full rounded-[2rem] overflow-hidden ${isCustomizing && phase === 'idle' ? 'jiggle' : ''} ${slideClass} ${extra ?? ''}`.trim();
