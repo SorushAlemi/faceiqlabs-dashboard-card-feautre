@@ -1402,6 +1402,145 @@ export default function Home() {
   </div>
   )}
 
+  {/* State 2 — Stats Delta */}
+  {comparisonCardIndex === 2 && (
+  <div style={{
+    background: '#f5f5f5',
+    border: '1px solid rgba(255,255,255,0.85)',
+    boxShadow: '0 2px 16px 0 rgba(0,0,0,0.07)',
+    borderRadius: '2rem',
+    overflow: 'hidden',
+    width: '480px',
+    height: '480px',
+    pointerEvents: comparisonCustomizing ? 'none' : undefined,
+    userSelect: comparisonCustomizing ? 'none' : undefined,
+  }} className={`flex flex-col ${comparisonCustomizing && comparisonPhase === 'idle' ? 'jiggle' : ''} ${comparisonSlideClass}`}>
+    {/* Header */}
+    <div className="flex items-center justify-between px-6 py-3 bg-zinc-100/50">
+      <div className="flex items-center gap-3">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white shadow-sm">
+          <svg className="h-5 w-5 text-indigo-500" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+        </div>
+        <span className="text-2xl tracking-tight text-zinc-900" style={{ fontWeight: 450 }}>Face Comparison</span>
+      </div>
+      <button className="text-sm font-medium text-zinc-700 hover:text-zinc-900 transition-colors cursor-pointer">
+        View All
+      </button>
+    </div>
+    <div className="border-t border-zinc-200/50" />
+
+    {/* Content */}
+    <div className="flex-1 overflow-hidden flex flex-col" style={{ background: 'linear-gradient(to right, #fafafa, #f9f9f9)' }}>
+      {availableWeeks.length >= 2 ? (() => {
+        const beforeStats = mockStatsForWeek(effectiveBeforeWeek);
+        const afterStats = mockStatsForWeek(compareAfterWeek);
+        const metrics = ['Skin', 'Eyes', 'Health', 'Overall'] as const;
+        return (
+          <>
+            {/* Week selectors */}
+            <div className="flex items-center gap-2 justify-center px-6 pt-4 pb-2">
+              <select
+                value={effectiveBeforeWeek}
+                onChange={(e) => setCompareBeforeWeek(Number(e.target.value))}
+                className="text-sm bg-white border border-zinc-200 rounded-lg px-3 py-1.5 text-zinc-600"
+              >
+                {availableWeeks.map(w => (
+                  <option key={w.i} value={w.i}>{weekLabels[w.i]}</option>
+                ))}
+              </select>
+              <span className="text-sm text-zinc-400 font-medium">vs</span>
+              <select
+                value={compareAfterWeek}
+                onChange={(e) => setCompareAfterWeek(Number(e.target.value))}
+                className="text-sm bg-white border border-zinc-200 rounded-lg px-3 py-1.5 text-zinc-600"
+              >
+                {availableWeeks.map(w => (
+                  <option key={w.i} value={w.i}>{weekLabels[w.i]}</option>
+                ))}
+              </select>
+            </div>
+
+            {/* Stats comparison */}
+            <div className="flex-1 flex flex-col justify-center px-8 gap-5">
+              {metrics.map((metric) => {
+                const delta = afterStats[metric] - beforeStats[metric];
+                const isPositive = delta >= 0;
+                return (
+                  <div key={metric} className="flex items-center gap-4">
+                    {/* Before value */}
+                    <div className="w-20 text-right">
+                      <span className="text-2xl font-semibold text-zinc-700">{beforeStats[metric]}</span>
+                    </div>
+
+                    {/* Metric label + delta */}
+                    <div className="flex-1 flex flex-col items-center">
+                      <span className="text-sm font-medium text-zinc-500 mb-1">{metric}</span>
+                      <div className="w-full h-1.5 rounded-full bg-zinc-200 relative overflow-hidden">
+                        <div
+                          className="absolute left-0 top-0 h-full rounded-full transition-all duration-500"
+                          style={{
+                            width: `${afterStats[metric]}%`,
+                            background: metric === 'Overall' ? '#34d399' : '#a1a1aa',
+                          }}
+                        />
+                      </div>
+                      <span
+                        className="mt-1 text-xs font-bold px-2 py-0.5 rounded-full"
+                        style={{
+                          background: isPositive ? 'rgba(52,211,153,0.15)' : 'rgba(239,68,68,0.15)',
+                          color: isPositive ? '#059669' : '#dc2626',
+                        }}
+                      >
+                        {isPositive ? '+' : ''}{delta}
+                      </span>
+                    </div>
+
+                    {/* After value */}
+                    <div className="w-20">
+                      <span className="text-2xl font-semibold text-zinc-700">{afterStats[metric]}</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Column labels */}
+            <div className="flex items-center justify-between px-12 pb-3">
+              <span className="text-xs text-zinc-400 font-medium">{weekLabels[effectiveBeforeWeek]}</span>
+              <span className="text-xs text-zinc-400 font-medium">{weekLabels[compareAfterWeek]}</span>
+            </div>
+          </>
+        );
+      })() : (
+        <div className="h-full flex flex-col items-center justify-center gap-4">
+          <p className="text-lg text-zinc-500 font-medium text-center px-8">Upload at least 2 scans to compare</p>
+          <button onClick={() => setUploadModalOpen(true)} className="flex items-center gap-2 bg-white/90 border border-zinc-200 rounded-xl px-5 py-3 text-base font-medium text-zinc-700 shadow-sm hover:bg-white hover:border-zinc-300 hover:shadow-md active:scale-95 transition-all duration-200 cursor-pointer">
+            <svg className="h-5 w-5 text-zinc-500" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            Upload Photo
+          </button>
+        </div>
+      )}
+    </div>
+
+    {/* Footer */}
+    <div className="border-t border-zinc-200/30">
+      <div className="group py-4 flex items-center justify-center bg-[#fafafa] hover:bg-[#f9fafa] transition-colors duration-500 cursor-pointer">
+        <button className="flex items-center gap-1 text-sm font-medium text-zinc-500 group-hover:text-zinc-800 transition-colors duration-500 cursor-pointer">
+          Compare Scans
+          <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  )}
+
       </div>{/* end flex items-center gap-4 mt-10 */}
 
       </div>{/* end marginTop: 80vh wrapper */}
