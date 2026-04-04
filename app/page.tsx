@@ -1199,7 +1199,106 @@ export default function Home() {
         {journalCustomizing ? 'Done' : 'Customize'}
       </button>
 
-      </div>
+      {/* Face Comparison Card */}
+      <div className="flex items-center gap-4 mt-10">
+        {/* Left arrow */}
+        <button
+          onClick={() => navigateComparison('left')}
+          className="flex items-center justify-center h-10 w-10 rounded-full bg-white border border-zinc-200 shadow-sm hover:border-zinc-400 hover:bg-zinc-50 cursor-pointer flex-shrink-0"
+          style={{
+            opacity: comparisonCustomizing ? 1 : 0,
+            pointerEvents: comparisonCustomizing ? 'auto' : 'none',
+            transition: 'opacity 0.3s ease',
+            position: 'relative',
+            zIndex: 10,
+          }}
+        >
+          <svg className="h-4 w-4 text-zinc-600" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        {/* State 0 — Before / After */}
+        {comparisonCardIndex === 0 && (
+        <div style={{
+          background: '#f5f5f5',
+          border: '1px solid rgba(255,255,255,0.85)',
+          boxShadow: '0 2px 16px 0 rgba(0,0,0,0.07)',
+          borderRadius: '2rem',
+          overflow: 'hidden',
+          width: '480px',
+          height: '480px',
+          pointerEvents: comparisonCustomizing ? 'none' : undefined,
+          userSelect: comparisonCustomizing ? 'none' : undefined,
+        }} className={`flex flex-col ${comparisonCustomizing && comparisonPhase === 'idle' ? 'jiggle' : ''} ${comparisonSlideClass}`}>
+          {/* Header */}
+          <div className="flex items-center justify-between px-6 py-3 bg-zinc-100/50">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white shadow-sm">
+                <svg className="h-5 w-5 text-indigo-500" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+              </div>
+              <span className="text-2xl tracking-tight text-zinc-900" style={{ fontWeight: 450 }}>Face Comparison</span>
+            </div>
+            <button className="text-sm font-medium text-zinc-700 hover:text-zinc-900 transition-colors cursor-pointer">
+              View All
+            </button>
+          </div>
+          <div className="border-t border-zinc-200/50" />
+
+          {/* Content */}
+          <div className="flex-1 overflow-hidden" style={{ background: 'linear-gradient(to right, #fafafa, #f9f9f9)' }}>
+            {availableWeeks.length >= 2 ? (
+              <div className="flex h-full p-4 gap-3">
+                {/* Before */}
+                <div className="flex-1 flex flex-col items-center gap-2">
+                  <span className="text-sm font-medium text-zinc-500">Before</span>
+                  <div className="flex-1 w-full rounded-xl overflow-hidden border border-zinc-200 bg-zinc-200">
+                    <img src={weekImages[effectiveBeforeWeek]!} alt="Before" className="w-full h-full object-cover" />
+                  </div>
+                  <span className="text-xs text-zinc-400">{weekLabels[effectiveBeforeWeek]}</span>
+                </div>
+                {/* After */}
+                <div className="flex-1 flex flex-col items-center gap-2">
+                  <span className="text-sm font-medium text-zinc-500">After</span>
+                  <div className="flex-1 w-full rounded-xl overflow-hidden border border-zinc-200 bg-zinc-200">
+                    <img src={weekImages[compareAfterWeek]!} alt="After" className="w-full h-full object-cover" />
+                  </div>
+                  <span className="text-xs text-zinc-400">{weekLabels[compareAfterWeek]}</span>
+                </div>
+              </div>
+            ) : (
+              <div className="h-full flex flex-col items-center justify-center gap-4">
+                <p className="text-lg text-zinc-500 font-medium text-center px-8">Upload at least 2 scans to compare</p>
+                <button onClick={() => setUploadModalOpen(true)} className="flex items-center gap-2 bg-white/90 border border-zinc-200 rounded-xl px-5 py-3 text-base font-medium text-zinc-700 shadow-sm hover:bg-white hover:border-zinc-300 hover:shadow-md active:scale-95 transition-all duration-200 cursor-pointer">
+                  <svg className="h-5 w-5 text-zinc-500" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  Upload Photo
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Footer */}
+          <div className="border-t border-zinc-200/30">
+            <div className="group py-4 flex items-center justify-center bg-[#fafafa] hover:bg-[#f9fafa] transition-colors duration-500 cursor-pointer">
+              <button className="flex items-center gap-1 text-sm font-medium text-zinc-500 group-hover:text-zinc-800 transition-colors duration-500 cursor-pointer">
+                Compare Scans
+                <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        )}
+
+      </div>{/* end flex items-center gap-4 mt-10 */}
+
+      </div>{/* end marginTop: 80vh wrapper */}
       <div style={{ height: '60vh' }} />
 
       {/* Upload modal */}
